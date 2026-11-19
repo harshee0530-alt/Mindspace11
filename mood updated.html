@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MindSpace - Mood Tracker</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Mood selection buttons */
+        .mood {
+            cursor: pointer;
+            background-color: white;
+            border: 2px solid #e5f0ea;
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 100px;
+            color: #315c4a;
+            transition: 0.3s;
+        }
+
+        .mood:hover {
+            background-color: #e5f0ea;
+        }
+
+        .mood.selected {
+            background-color: #e5f0ea;
+            border: 2px solid #315c4a;
+        }
+
+        .mood h2 {
+            margin: 5px;
+            font-size: 30px;
+        }
+
+        .mood-note {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .save-button {
+            background-color: #315c4a;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .save-button:hover {
+            background-color: #244536;
+        }
+
+        #message {
+            color: #315c4a;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">♥ MindSpace</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="learn.html">Learn</a>
+            <a href="checkin.html">Self Check-In</a>
+            <a href="mood updated.html">Mood Tracker</a>
+            <a href="support.html">Find Support</a>
+            <a href="resources.html">Resources</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="page-title">
+        <h1>Mood Tracker</h1>
+
+        <p>
+            Choose the mood that best describes how
+            you are feeling today.
+        </p>
+    </section>
+
+    <section class="container content">
+
+        <h2>How are you feeling today?</h2>
+
+        <div class="moods">
+
+            <button class="mood" type="button" data-mood="Happy">
+                <h2>😊</h2>
+                <p>Happy</p>
+            </button>
+
+            <button class="mood" type="button" data-mood="Good">
+                <h2>🙂</h2>
+                <p>Good</p>
+            </button>
+
+            <button class="mood" type="button" data-mood="Okay">
+                <h2>😐</h2>
+                <p>Okay</p>
+            </button>
+
+            <button class="mood" type="button" data-mood="Sad">
+                <h2>😔</h2>
+                <p>Sad</p>
+            </button>
+
+            <button class="mood" type="button" data-mood="Worried">
+                <h2>😟</h2>
+                <p>Worried</p>
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Write a little about your day</h2>
+
+            <p>You can write a short note about how you feel.</p>
+
+            <textarea
+                id="moodNote"
+                class="mood-note"
+                rows="4"
+                maxlength="500"
+                placeholder="Write your thoughts here..."></textarea>
+
+            <br>
+
+            <button class="save-button" id="saveMood" type="button">
+                Save Mood
+            </button>
+
+            <p id="message" aria-live="polite"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Remember</h2>
+
+            <p>
+                Your mood can change from day to day.
+                There is no right or wrong feeling.
+            </p>
+
+            <p>
+                Try to notice what affects your mood
+                and give yourself time to rest.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h3>♥ MindSpace</h3>
+
+        <p>Understand. Reflect. Connect.</p>
+
+        <p>© 2026 MindSpace</p>
+
+    </footer>
+
+    <script>
+
+        // Store the selected mood
+        let selectedMood = "";
+
+        // Get all mood buttons
+        const moodButtons = document.querySelectorAll(".mood");
+
+        // Add click event to every mood button
+        moodButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                // Remove previous selection
+                moodButtons.forEach(function(item) {
+                    item.classList.remove("selected");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                // Highlight selected mood
+                button.classList.add("selected");
+                button.setAttribute("aria-pressed", "true");
+
+                // Store mood name
+                selectedMood = button.dataset.mood;
+
+                document.getElementById("message").textContent =
+                    "You selected: " + selectedMood;
+
+            });
+
+        });
+
+        // Save mood when button is clicked
+        document.getElementById("saveMood").addEventListener("click", function() {
+
+            if (selectedMood === "") {
+                document.getElementById("message").textContent =
+                    "Please select a mood first.";
+                return;
+            }
+
+            const note = document.getElementById("moodNote").value;
+
+            const today = new Date().toLocaleDateString();
+
+            const moodEntry = {
+                mood: selectedMood,
+                note: note,
+                date: today
+            };
+
+            // Save entry in browser storage
+            localStorage.setItem("mindSpaceMood", JSON.stringify(moodEntry));
+
+            document.getElementById("message").textContent =
+                "Your mood has been saved successfully!";
+
+        });
+
+    </script>
+
+</body>
+</html>
+
